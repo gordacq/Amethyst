@@ -17,9 +17,20 @@ export type Service = {
     suitableFor: string[];
 };
 
+export type ProjectCover = {
+    src: string;
+    alt: string;
+};
+
 export type Project = {
     slug: string;
     title: string;
     category: string;
     summary: string;
+    year?: string;
+    technologies?: string[];
+    featured?: boolean;
+    // Shows a visible "Concept Project" label. Required for any non-client work.
+    concept?: boolean;
+    cover?: ProjectCover;
 };
