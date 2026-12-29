@@ -32,7 +32,17 @@ function CtaAction() {
     return null;
 }
 
-export function ClosingCta() {
+type ClosingCtaProps = {
+    eyebrow?: string;
+    title?: string;
+    description?: string;
+};
+
+export function ClosingCta({
+    eyebrow = 'Start a project',
+    title = 'Have a project in mind?',
+    description = 'Let’s create something extraordinary.',
+}: ClosingCtaProps) {
     return (
         <section
             aria-labelledby="cta-title"
@@ -45,16 +55,16 @@ export function ClosingCta() {
             <Container>
                 <div className="rounded-3xl border border-white/10 bg-white/[0.04] px-6 py-16 text-center backdrop-blur-xl md:px-16 md:py-24">
                     <p className="text-sm font-medium tracking-widest text-brand-soft uppercase">
-                        Start a project
+                        {eyebrow}
                     </p>
                     <h2
                         id="cta-title"
                         className="mx-auto mt-6 max-w-3xl text-4xl font-semibold tracking-tight md:text-6xl"
                     >
-                        Have a project in mind?
+                        {title}
                     </h2>
                     <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-                        Let’s create something extraordinary.
+                        {description}
                     </p>
                     <div className="mt-10 flex justify-center">
                         <CtaAction />
